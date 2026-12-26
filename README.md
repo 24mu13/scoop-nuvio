@@ -19,6 +19,25 @@ This adds a **Nuvio** shortcut to the Start menu under Scoop Apps.
 Scoop extracts the upstream MSI rather than running its installer.
 Use `scoop update nuvio` to install new releases.
 
+### Zscaler certificate
+
+When using Zscaler, you may need to add its CA certificate to the custom certificate store of Nuvio.
+
+- Download the Zscaler CA certificate and save it (e.g. `$env:APPDATA\zscaler_root_ca.cer`)
+- Install JDK, e.g. using scoop:
+    ```
+    scoop bucket add java
+    scoop install openjdk
+    ```
+- Add the certificate to the Nuvio JDK custom store:
+    ```
+    $store = "$env:USERPROFILE\scoop\apps\nuvio\current\runtime\lib\security\cacerts"
+
+    keytool.exe -importcert -keystore $store -alias zscaler -file $cert "$env:APPDATA\zscaler_root_ca.cer"
+    ```
+
+See [Adding Custom Certificate to an Application Specific Trust Store](https://help.zscaler.com/zia/adding-custom-certificate-application-specific-trust-store).
+
 ## Updates
 
 The manifest has `checkver` and `autoupdate`, and the Excavator workflow checks
